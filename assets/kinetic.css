@@ -1,0 +1,239 @@
+/* Kinetic layer: interactive hero field, name glint, impact counters, section numerals,
+   scroll reveals and a few tidy-ups. Everything here decorates content that already
+   renders without it; reduced motion turns the motion off. Loaded after every theme file. */
+@media screen {
+  html[data-theme="light"] {
+    --field-rgb: 21, 85, 204;
+    --glint-hot: #2f7dff;
+    --glint-core: #8fd4ff;
+    --impact-from: #0b3896;
+    --impact-mid: #1f63ff;
+    --impact-to: #3fb0ff;
+    --pulse: rgba(21, 85, 204, .45);
+    --pulse-clear: rgba(21, 85, 204, 0);
+    --numeral-ink: #1555cc;
+  }
+  html[data-theme="dark"] {
+    --field-rgb: 230, 199, 134;
+    --glint-hot: #f0c66f;
+    --glint-core: #fff4d6;
+    --impact-from: #b8893c;
+    --impact-mid: #f3d58f;
+    --impact-to: #fff1cc;
+    --pulse: rgba(230, 199, 134, .5);
+    --pulse-clear: rgba(230, 199, 134, 0);
+    --numeral-ink: #e6c786;
+  }
+
+  /* ---------- Hero: constellation field ---------- */
+  html[data-theme] .hero-field {
+    position: absolute; inset: 0; z-index: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1600ms ease;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.42), #000 52%);
+            mask-image: linear-gradient(90deg, rgba(0,0,0,.42), #000 52%);
+  }
+  html[data-theme] .hero-field.is-live { opacity: 1; }
+
+  /* ---------- Hero: name glint ---------- */
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    html[data-theme] .hero .name-glint {
+      background: linear-gradient(105deg,
+          var(--ink) 0 41%, var(--glint-hot) 47%, var(--glint-core) 50%,
+          var(--glint-hot) 53%, var(--ink) 59% 100%)
+        100% 0 / 280% 100% no-repeat;
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+      /* Tight tracking would clip the last glyph without this breathing room. */
+      padding-inline-end: .08em; margin-inline-end: -.08em;
+      animation: name-glint 2300ms 450ms cubic-bezier(.3,.6,.2,1) both;
+    }
+    html[data-theme] .hero h1:hover .name-glint {
+      animation: name-glint-again 1500ms cubic-bezier(.3,.6,.2,1) both;
+    }
+  }
+  @keyframes name-glint { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @keyframes name-glint-again { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+  /* ---------- Hero: cycling focus ---------- */
+  html[data-theme] .focus-cycle { display: block; min-height: 1.45em; }
+  html[data-theme] .focus-caret {
+    display: inline-block; width: 2px; height: 1em; margin-inline-start: 3px;
+    vertical-align: -.14em; background: var(--accent);
+    animation: caret-blink 1050ms steps(1) infinite;
+  }
+  @keyframes caret-blink { 50% { opacity: 0; } }
+
+  /* ---------- Hero: primary button sheen ---------- */
+  html[data-theme] .hero .button.primary { position: relative; overflow: hidden; }
+  html[data-theme] .hero .button.primary::after {
+    content: ''; position: absolute; inset: -2px; pointer-events: none;
+    background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.5) 50%, transparent 68%);
+    transform: translateX(-130%);
+    transition: transform 900ms cubic-bezier(.22,.61,.36,1);
+  }
+  html[data-theme] .hero .button.primary:is(:hover,:focus-visible)::after { transform: translateX(130%); }
+
+  /* ---------- Impact band ---------- */
+  html[data-theme] .impact-band {
+    display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
+    margin: 0; padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  html[data-theme] .impact {
+    position: relative;
+    display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px;
+    padding: 24px 20px 22px 0;
+    min-width: 0;
+  }
+  html[data-theme] .impact + .impact { padding-inline-start: 24px; border-inline-start: 1px solid var(--line); }
+  html[data-theme] .impact::before {
+    content: ''; position: absolute; top: -1px; left: 0;
+    width: 46px; height: 3px; background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(var(--impact-progress, 1));
+  }
+  html[data-theme] .impact + .impact::before { left: 24px; }
+  html[data-theme] .impact dd {
+    margin: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: clamp(2.4rem, 4.6vw, 3.6rem); font-weight: 760;
+    line-height: 1; letter-spacing: -.05em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    html[data-theme] .impact dd {
+      background: linear-gradient(120deg, var(--impact-from), var(--impact-mid) 58%, var(--impact-to));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+      padding-inline-end: .06em;
+    }
+  }
+  html[data-theme] .impact dt {
+    color: var(--muted); font-size: .8rem; font-weight: 600; letter-spacing: .015em; line-height: 1.45;
+  }
+
+  /* ---------- Recent updates ---------- */
+  html[data-theme] .updates { padding-inline: 0; }
+  html[data-theme] .news-lines .is-new .news-dot {
+    animation: news-pulse 2400ms ease-out infinite;
+  }
+  html[data-theme] .news-lines .is-new .news-date::after {
+    content: 'New';
+    display: inline-block; margin-inline-start: 8px; padding: 1px 6px;
+    font-size: .68rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--gold-text, #fff); background: var(--accent); border-radius: 2px;
+    vertical-align: .08em;
+  }
+  @keyframes news-pulse {
+    0% { box-shadow: 0 0 0 0 var(--pulse); }
+    70%, 100% { box-shadow: 0 0 0 9px var(--pulse-clear); }
+  }
+
+  /* ---------- Section numerals ---------- */
+  html[data-theme] main { counter-reset: kinetic-section; }
+  html[data-theme] main > section:not(.hero, .updates) > .section-head {
+    counter-increment: kinetic-section;
+    position: relative; isolation: isolate;
+  }
+  html[data-theme] main > section:not(.hero, .updates) > .section-head::before {
+    content: counter(kinetic-section, decimal-leading-zero);
+    /* Sits on the right above the section note, like a folio number. */
+    position: absolute; right: 0; bottom: 38px; z-index: -1;
+    font: 800 clamp(3.4rem, 7vw, 6rem) / .8 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: -.06em;
+    color: transparent;
+    -webkit-text-stroke: 1.2px var(--numeral-ink);
+    opacity: .2;
+    pointer-events: none;
+    transition: opacity 900ms ease, translate 1100ms cubic-bezier(.22,.61,.36,1);
+  }
+  html.kinetic-ready main > section > .section-head.reveal-pending::before { opacity: 0; translate: 28px 0; }
+
+  /* ---------- Institution logos ---------- */
+  html[data-theme] .inst-logo img { padding: 5px; }
+
+  /* ---------- Selected project ---------- */
+  html[data-theme] .project-card {
+    padding: 30px clamp(150px, 24vw, 320px) 30px 32px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: linear-gradient(118deg, var(--paper-warm, #eef4ff), var(--surface) 62%);
+  }
+  html[data-theme="dark"] .project-card {
+    background: linear-gradient(118deg, rgba(230,199,134,.075), transparent 62%), var(--surface);
+  }
+  html[data-theme] .project-top { justify-content: flex-start; align-items: center; gap: 12px; flex-wrap: wrap; flex-direction: row; }
+  html[data-theme] .project-icon { width: 26px; height: 26px; flex: none; color: var(--ink); }
+  html[data-theme] .project-top h3 { margin: 0; }
+  html[data-theme] .project-badge { border-radius: 2px; }
+  html[data-theme] .project-links { gap: 10px; margin-top: 20px; }
+  html[data-theme] .project-links a {
+    display: inline-flex; align-items: center; gap: 4px;
+    min-height: 38px; padding: 6px 14px;
+    border: 1px solid var(--line); border-radius: 2px;
+    font-weight: 650; font-size: .9rem;
+    transition: border-color 200ms ease, background-color 200ms ease;
+  }
+  html[data-theme] .project-links a:hover { border-color: var(--accent); background: var(--surface-elevated); }
+
+  /* ---------- Publication search shortcut ---------- */
+  html[data-theme] .search-wrap .search-kbd {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px;
+    font: 650 .75rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--quiet);
+    border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;
+    background: var(--surface);
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  html[data-theme] .pub-search:is(:focus, :not(:placeholder-shown)) ~ .search-kbd { opacity: 0; }
+
+  /* ---------- Scroll reveal (only applied by kinetic.js, never without it) ---------- */
+  html.kinetic-ready .reveal-pending { opacity: 0; translate: 0 22px; }
+  html.kinetic-ready .reveal-run {
+    transition: opacity 650ms cubic-bezier(.22,.61,.36,1), translate 850ms cubic-bezier(.22,.61,.36,1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  @media (hover: none) {
+    html[data-theme] .search-wrap .search-kbd { display: none; }
+  }
+  @media (max-width: 900px) {
+    html[data-theme] .impact-band { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    html[data-theme] .impact:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; }
+    html[data-theme] .impact:nth-child(3)::before { left: 0; }
+    html[data-theme] .impact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 620px) {
+    html[data-theme] .impact { padding: 18px 12px 16px 0; }
+    html[data-theme] .impact + .impact { padding-inline-start: 16px; }
+    html[data-theme] .impact:nth-child(3) { padding-inline-start: 0; }
+    html[data-theme] .impact + .impact::before { left: 16px; }
+    html[data-theme] .impact:nth-child(3)::before { left: 0; }
+    html[data-theme] .impact dt { font-size: .74rem; }
+    html[data-theme] .project-card { padding: 22px 20px 96px; }
+    html[data-theme] .hero-field {
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.5), #000 70%);
+              mask-image: linear-gradient(180deg, rgba(0,0,0,.5), #000 70%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme] .hero .name-glint,
+    html[data-theme] .hero h1:hover .name-glint { animation: none; background-position: 0 0; }
+    html[data-theme] .news-lines .is-new .news-dot,
+    html[data-theme] .focus-caret { animation: none; }
+    html[data-theme] .hero .button.primary::after { display: none; }
+    html.kinetic-ready .reveal-pending { opacity: 1; translate: none; }
+  }
+}
+@media print {
+  .hero-field, .focus-caret, .search-kbd { display: none !important; }
+  .impact-band { display: flex; gap: 24px; margin: 8px 0; }
+  .impact { display: flex; flex-direction: column-reverse; }
+  .impact dd { margin: 0; font-weight: 700; }
+}

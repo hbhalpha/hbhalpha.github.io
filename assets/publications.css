@@ -29,21 +29,24 @@
   }
   html[data-theme] #publications .section-head h2 { font-size: 2.1rem; font-weight: 750; }
   html[data-theme] #publications .section-kicker { font-size: .76rem; font-weight: 700; }
-  html[data-theme] #publications .section-note { max-width: 33ch; font-size: .7rem; }
+  html[data-theme] #publications .section-note { max-width: none; font-size: .75rem; }
+  /* Row 1: view switch, authorship, search. Row 2: the four CV research areas. */
   html[data-theme] #publications .pub-controls {
     display: grid;
-    grid-template-columns: minmax(0,1fr) 260px;
-    grid-template-areas: "topics topics" "roles search";
+    grid-template-columns: auto minmax(0,1fr) 260px;
+    grid-template-areas: "views roles search" "topics topics topics";
     align-items: center;
-    gap: 14px 24px; padding: 8px 0 16px;
+    gap: 16px 28px; padding: 8px 0 18px;
     margin-bottom: 0;
   }
+  html[data-theme] #publications .view-filters { grid-area: views; display: flex; }
+  html[data-theme] #publications .view-filter + .view-filter { margin-inline-start: -1px; }
+  html[data-theme] #publications .view-filter[aria-pressed="true"] { position: relative; z-index: 1; }
   html[data-theme] #publications #topic-filters {
     grid-area: topics; min-width: 0;
     display: grid;
-    grid-template-columns: max-content max-content repeat(4,minmax(0,1fr));
-    align-items: stretch; overflow-x: auto; gap: 10px; padding: 2px 0 4px;
-    scrollbar-width: none;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    align-items: stretch; gap: 10px; padding: 0;
   }
   html[data-theme] #publications .filter-button {
     flex: none; gap: 8px; min-height: 52px;
@@ -55,19 +58,32 @@
     color: var(--publication-control-text); border-color: var(--publication-control-bg); background: var(--publication-control-bg);
   }
   html[data-theme] #publications .cv-topic-filter {
-    display: grid; grid-template-columns: 5px minmax(0,1fr) auto;
-    gap: 8px; padding: 10px 12px; text-align: left; line-height: 1.4;
-    white-space: normal;
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 6px minmax(0,1fr) auto;
+    gap: 10px; min-height: 62px; padding: 10px 14px; text-align: left; line-height: 1.35;
+    font-size: .95rem; white-space: normal;
   }
+  html[data-theme] #publications .cv-topic-filter .filter-dot { width: 6px; height: 6px; }
+  /* A bar in the research area's own color rises on hover and stays when selected. */
+  html[data-theme] #publications .cv-topic-filter::after {
+    content: ''; position: absolute; inset: auto 0 0; height: 3px;
+    background: var(--topic, var(--accent));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 480ms cubic-bezier(.22,.61,.36,1);
+  }
+  html[data-theme] #publications .cv-topic-filter:is(:hover,[aria-pressed="true"])::after { transform: scaleX(1); }
+  html[data-theme] #publications :is(.filter-button,.role-filter):disabled {
+    opacity: .4; cursor: not-allowed; color: var(--quiet);
+  }
+  html[data-theme] #publications .cv-topic-filter:disabled::after { transform: scaleX(0); }
   html[data-theme] #publications .filter-name { min-width: 0; }
   html[data-theme] #publications .filter-button:hover { color: var(--accent); }
   html[data-theme] #publications .filter-count { font-size: .9rem; font-weight: 650; color: inherit; }
   html[data-theme] #publications .authorship-filters {
-    grid-area: roles; flex-wrap: nowrap; min-width: 0; gap: 10px;
-    overflow-x: auto; padding: 0 0 2px; scrollbar-width: none;
+    grid-area: roles; flex-wrap: wrap; min-width: 0; gap: 10px;
+    padding: 0;
   }
-  html[data-theme] #publications :is(#topic-filters,.authorship-filters)::-webkit-scrollbar { display: none; }
-  html[data-theme] #publications .filter-caption { font-size: .9rem; font-weight: 700; margin-right: 5px; flex: none; }
+  html[data-theme] #publications .filter-caption { width: auto; font-size: .9rem; font-weight: 700; margin: 0 5px 0 0; flex: none; }
   html[data-theme] #publications .role-filter {
     flex: none; min-height: 50px; padding: 9px 15px; font-size: 1rem; font-weight: 650;
     border: 1px solid var(--publication-control-border); background: var(--surface); color: var(--ink);
@@ -150,14 +166,12 @@
   }
   html[data-theme] #publications .paper-card .paper-thumb img { transform: none; }
   @media (max-width: 1150px) {
-    html[data-theme] #publications #topic-filters { display: flex; }
-    html[data-theme] #publications .cv-topic-filter { width: 260px; }
-  }
-  @media (max-width: 1100px) {
     html[data-theme] #publications .pub-controls {
-      grid-template-columns: minmax(0,1fr) 215px;
-      grid-template-areas: "topics topics" "roles search";
+      grid-template-columns: auto minmax(0,1fr);
+      grid-template-areas: "views search" "roles roles" "topics topics";
     }
+    html[data-theme] #publications #topic-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    html[data-theme] #publications .search-wrap { justify-self: end; max-width: 320px; }
   }
   @media (max-width: 900px) {
     html[data-theme] #publications .paper-card,
@@ -175,12 +189,18 @@
     html[data-theme] #publications .publication-edge { width: 45%; top: -8px; right: 0; height: 28px; opacity: .85; }
     html[data-theme] #publications .pub-controls {
       grid-template-columns: minmax(0,1fr);
-      grid-template-areas: "search" "topics" "roles";
-      gap: 5px; padding-bottom: 8px;
+      grid-template-areas: "search" "views" "topics" "roles";
+      gap: 10px; padding-bottom: 8px;
     }
-    html[data-theme] #publications .filter-caption { display: inline; font-size: .85rem; }
+    html[data-theme] #publications .search-wrap { justify-self: stretch; max-width: none; }
+    html[data-theme] #publications .view-filter { flex: 1 1 0; justify-content: center; }
+    html[data-theme] #publications #topic-filters { grid-template-columns: minmax(0,1fr); gap: 6px; }
+    html[data-theme] #publications .cv-topic-filter { min-height: 48px; }
+    /* The caption takes its own line so all three authorship options stay on screen. */
+    html[data-theme] #publications .authorship-filters { gap: 6px; }
+    html[data-theme] #publications .filter-caption { width: 100%; margin: 4px 0 0; font-size: .85rem; }
     html[data-theme] #publications .filter-button { min-height: 44px; padding: 8px 11px; font-size: .9rem; }
-    html[data-theme] #publications .role-filter { min-height: 44px; padding: 8px 11px; font-size: .9rem; }
+    html[data-theme] #publications .role-filter { flex: 1 1 auto; min-height: 44px; padding: 8px 11px; font-size: .9rem; }
     html[data-theme] #publications .results-row { margin: 9px 0 10px; font-size: .8rem; }
     html[data-theme] #publications .paper-card,
     html[data-theme] #publications .paper-card.without-paper-image {
