@@ -45,7 +45,7 @@
 })();
 </script>
 <link rel="preload" href="./assets/fonts/bohan-kai.woff2" as="font" type="font/woff2" crossorigin/>
-<link href="./assets/site.css?v=20261203-neso" rel="stylesheet"/>
+<link href="./assets/site.css?v=20261203-highlights" rel="stylesheet"/>
 <script defer src="./assets/site.js?v=20261130-ink2"></script>
 </head>
 <body>
@@ -245,8 +245,12 @@
       <p class="section-sub">Selected projects from the Rynn series and Neso, spanning embodied reasoning, robot learning, and control.</p>
     </header>
     <div class="bento">
-      <article class="tile tile-hero spotlight reveal">
-        <a aria-label="Open the RynnUnify photo" class="tile-media is-photo" href="./assets/papers/rynnunify-robot.webp" rel="noopener" target="_blank"><img alt="A humanoid robot working at a table beside a service robot, from the RynnUnify real-robot highlights" decoding="async" loading="lazy" src="./assets/papers/rynnunify-robot.webp" srcset="./assets/papers/thumbs/rynnunify-robot-640.webp 640w, ./assets/papers/rynnunify-robot.webp 1280w" sizes="(max-width: 900px) 100vw, 600px" width="1280" height="720"/></a>
+      <article class="tile tile-hero spotlight reveal" id="highlight-rynnunify">
+        <div class="tile-media is-photo is-video">
+          <video aria-label="RynnUnify highlight: real-robot tabletop manipulation" controls playsinline preload="none" poster="./assets/highlights/rynnunify.webp" width="960" height="540">
+            <source src="./assets/highlights/rynnunify.mp4" type="video/mp4"/>
+          </video>
+        </div>
         <div class="tile-body">
           <div class="tile-badges"><span class="badge badge-lead">Co-first author</span><span class="badge badge-lead-outline">Project leader</span><span class="badge">arXiv 2026</span></div>
           <h3><a href="#paper-rynnunify">RynnUnify</a></h3>
@@ -256,21 +260,25 @@
         </div>
       </article>
       <article class="tile tile-hero spotlight reveal" id="highlight-neso">
-        <div class="tile-media is-photo">
-          <video aria-label="Neso project video" controls playsinline preload="none" poster="./assets/papers/neso-demo-poster.webp" width="1280" height="720">
-            <source src="./assets/papers/neso-demo.mp4" type="video/mp4"/>
+        <div class="tile-media is-photo is-video">
+          <video aria-label="Neso highlight: a robot arm lowers a playing card" controls playsinline preload="none" poster="./assets/papers/neso-demo-poster.webp?v=highlight-20261203" width="960" height="540">
+            <source src="./assets/papers/neso-demo.mp4?v=highlight-20261203" type="video/mp4"/>
           </video>
         </div>
         <div class="tile-body">
-          <div class="tile-badges"><span class="badge badge-lead">Core contributor</span><span class="badge">arXiv 2026</span></div>
+          <div class="tile-badges"><span class="badge badge-lead">Co-first author</span><span class="badge">arXiv 2026</span></div>
           <h3><a href="#paper-neso">Neso</a></h3>
           <p class="tile-sub">Unlocking Robot-Use Capability in LLMs</p>
           <p class="tile-desc">Open-weight 4B and 27B agents learn closed-loop robot manipulation through reinforcement learning in simulation, with transfer to new robots and tasks.</p>
           <div class="tile-links"><a href="https://arxiv.org/abs/2612.02557">Paper</a><a href="https://molinx.com/research/neso/">Project</a><a href="https://github.com/molinx-ai/Neso">Code</a></div>
         </div>
       </article>
-      <article class="tile spotlight reveal">
-        <a aria-label="Open the RynnBrain 1.1 figure" class="tile-media" href="./assets/papers/rynnbrain11-real.webp" rel="noopener" target="_blank"><img alt="RynnBrain-VLA on real robots: pulling a chair, delivering a menu, flipping a steak and pouring wine, with success rates" decoding="async" loading="lazy" src="./assets/papers/thumbs/rynnbrain11-real-960.webp" srcset="./assets/papers/thumbs/rynnbrain11-real-480.webp 480w, ./assets/papers/thumbs/rynnbrain11-real-960.webp 960w" sizes="(max-width: 640px) 100vw, 560px" width="1780" height="898"/></a>
+      <article class="tile spotlight reveal" id="highlight-rynnbrain-1-1">
+        <div class="tile-media is-photo is-video">
+          <video aria-label="RynnBrain 1.1 highlight: a robot plates a steak" controls playsinline preload="none" poster="./assets/highlights/rynnbrain-1-1.webp" width="960" height="540">
+            <source src="./assets/highlights/rynnbrain-1-1.mp4" type="video/mp4"/>
+          </video>
+        </div>
         <div class="tile-body">
           <div class="tile-badges"><span class="badge badge-lead">Co-first author</span><span class="badge">arXiv 2026</span></div>
           <h3><a href="#paper-rynnbrain-1-1">RynnBrain 1.1</a></h3>
@@ -278,13 +286,17 @@
           <div class="tile-links"><a href="https://arxiv.org/abs/2607.17977">Paper</a><a href="https://alibaba-damo-academy.github.io/RynnBrain/">Project</a><a href="https://github.com/alibaba-damo-academy/RynnBrain">Code</a></div>
         </div>
       </article>
-      <article class="tile spotlight reveal">
-        <a aria-label="Open the RynnBrain photo" class="tile-media is-photo" href="./assets/papers/rynnbrain-cover.jpg" rel="noopener" target="_blank"><img alt="Cover of the RynnBrain project video: a dual-arm robot lifting a bowl at a kitchen counter" decoding="async" loading="lazy" src="./assets/papers/thumbs/rynnbrain-cover-960.webp" srcset="./assets/papers/thumbs/rynnbrain-cover-480.webp 480w, ./assets/papers/thumbs/rynnbrain-cover-960.webp 960w" sizes="(max-width: 640px) 100vw, 560px" width="1920" height="1080"/></a>
+      <article class="tile spotlight reveal" id="highlight-rynnbrain">
+        <div class="tile-media is-photo is-video">
+          <video aria-label="RynnBrain highlight: a robot places food on the blue plate" controls playsinline preload="none" poster="./assets/highlights/rynnbrain.webp" width="960" height="540">
+            <source src="./assets/highlights/rynnbrain.mp4" type="video/mp4"/>
+          </video>
+        </div>
         <div class="tile-body">
           <div class="tile-badges"><span class="badge badge-lead">Co-first author</span><span class="badge">arXiv 2026</span></div>
           <h3><a href="#paper-rynnbrain">RynnBrain</a></h3>
           <p class="tile-desc">Open embodied foundation models for egocentric understanding, spatiotemporal localization, physical reasoning, and planning.</p>
-          <div class="tile-links"><a href="https://arxiv.org/abs/2602.14979">Paper</a><a href="https://github.com/alibaba-damo-academy/RynnBrain">Code</a></div>
+          <div class="tile-links"><a href="https://arxiv.org/abs/2602.14979">Paper</a><a href="https://alibaba-damo-academy.github.io/RynnBrain.github.io/">Project</a><a href="https://github.com/alibaba-damo-academy/RynnBrain">Code</a></div>
         </div>
       </article>
       <article class="tile spotlight reveal">
@@ -296,13 +308,17 @@
           <div class="tile-links"><a href="https://arxiv.org/abs/2610.34356">Paper</a><a href="https://alibaba-damo-academy.github.io/RynnVLA-Latent.github.io/">Project</a><a href="https://github.com/alibaba-damo-academy/RynnVLA-Latent">Code</a></div>
         </div>
       </article>
-      <article class="tile spotlight reveal">
-        <a aria-label="Open the RynnValue figure" class="tile-media" href="./assets/papers/rynnvalue.png" rel="noopener" target="_blank"><img alt="RynnValue architecture overview" decoding="async" loading="lazy" src="./assets/papers/thumbs/rynnvalue-960.webp" srcset="./assets/papers/thumbs/rynnvalue-480.webp 480w, ./assets/papers/thumbs/rynnvalue-960.webp 960w" sizes="(max-width: 640px) 100vw, 560px" width="960" height="314"/></a>
+      <article class="tile spotlight reveal" id="highlight-rynnvalue">
+        <div class="tile-media is-photo is-video">
+          <video aria-label="RynnValue highlight: a robot rollout alongside temporal-distance predictions" controls playsinline preload="none" poster="./assets/highlights/rynnvalue.webp" width="960" height="540">
+            <source src="./assets/highlights/rynnvalue.mp4" type="video/mp4"/>
+          </video>
+        </div>
         <div class="tile-body">
           <div class="tile-badges"><span class="badge badge-lead">Co-first author</span><span class="badge">2026</span></div>
           <h3><a href="#paper-rynnvalue">RynnValue</a></h3>
           <p class="tile-desc">A robotic value foundation model that learns temporal distance from 7,000+ hours of heterogeneous data.</p>
-          <div class="tile-links"><a href="https://github.com/hbhalpha/hbhalpha.github.io/blob/main/papers/RynnValue.pdf">Paper</a><a href="https://github.com/alibaba-damo-academy/RynnValue">Code</a></div>
+          <div class="tile-links"><a href="https://github.com/hbhalpha/hbhalpha.github.io/blob/main/papers/RynnValue.pdf">Paper</a><a href="https://alibaba-damo-academy.github.io/RynnValue.github.io/">Project</a><a href="https://github.com/alibaba-damo-academy/RynnValue">Code</a></div>
         </div>
       </article>
     </div>
@@ -321,7 +337,7 @@
     </header>
       <dl aria-label="Publications at a glance" class="stats reveal">
         <div class="stat"><dt>Publications</dt><dd data-impact="total">20</dd></div>
-        <div class="stat"><dt>First / co-first / core</dt><dd data-impact="lead">14</dd></div>
+        <div class="stat"><dt>First / co-first author</dt><dd data-impact="lead">14</dd></div>
         <div class="stat"><dt>NeurIPS papers</dt><dd data-impact="neurips">4</dd></div>
         <div class="stat"><dt data-impact-label="journal">Journal articles · IJRR, TOIS</dt><dd data-impact="journal">2</dd></div>
       </dl>
@@ -333,7 +349,7 @@
       </div>
       <div aria-label="Filter publications by authorship; combines with research area and search" class="segmented" id="authorship-filters" role="group">
         <button aria-controls="publication-list" aria-pressed="true" class="seg-button role-filter" data-role-filter="all" type="button">Any role<span class="filter-count">10</span></button>
-        <button aria-controls="publication-list" aria-pressed="false" class="seg-button role-filter" data-role-filter="lead" type="button">First / Co-first / Core<span class="filter-count">9</span></button>
+        <button aria-controls="publication-list" aria-pressed="false" class="seg-button role-filter" data-role-filter="lead" type="button">First / Co-first<span class="filter-count">9</span></button>
         <button aria-controls="publication-list" aria-pressed="false" class="seg-button role-filter" data-role-filter="co-author" type="button">Co-author<span class="filter-count">1</span></button>
       </div>
       <label class="search-field" for="pub-search">
@@ -416,16 +432,12 @@
 </div><div aria-label="Research areas" class="paper-topics"><span class="topic-label topic-embodied">Robot Learning &amp; Vision-Language-Action Models</span></div></div>
 </div>
 </article>
-<article aria-labelledby="title-neso" class="paper-card has-paper-image lead-author" data-author-role="core" data-kind="preprint" data-search-alias="Neso Neso-4B Neso-27B MolinX robot use reinforcement learning OpenArm" data-topics="robot" data-venue="arXiv 2026" id="paper-neso" data-selected="true">
+<article aria-labelledby="title-neso" class="paper-card has-paper-image lead-author" data-author-role="co-first" data-kind="preprint" data-search-alias="Neso Neso-4B Neso-27B MolinX Bohan Hou robot use reinforcement learning OpenArm" data-topics="robot" data-venue="arXiv 2026" id="paper-neso" data-selected="true">
 <a aria-label="Open full-size Neso teaser" class="paper-thumb" href="./assets/papers/neso-teaser.webp" rel="noopener" target="_blank"><img alt="Neso teaser: reinforcement learning in simulation and transfer to real-robot tasks" class="original-asset" decoding="async" src="./assets/papers/thumbs/neso-teaser-480.webp" width="1850" height="996" loading="eager" fetchpriority="low" srcset="./assets/papers/thumbs/neso-teaser-480.webp 480w, ./assets/papers/thumbs/neso-teaser-960.webp 960w" sizes="(max-width:620px) calc(100vw - 68px), (max-width:900px) 200px, 280px"/></a>
 <div class="paper-body">
 <h3 class="paper-title" id="title-neso"><a href="https://arxiv.org/abs/2612.02557">Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning</a></h3>
-<details class="author-details">
-  <summary class="author-summary"><span class="author-preview">Kehan Li*, Kun Xiang*, Zesen Cheng*, Pengchong Qiao*, Minghao Zhu*, <strong>Bohan Hou*</strong>, …</span><span class="authors-toggle">Full author list</span></summary>
-  <p class="authors">Kehan Li*, Kun Xiang*, Zesen Cheng*, Pengchong Qiao*, Minghao Zhu*, <strong>Bohan Hou*</strong>, Xin Li*, Minghua Zeng, Siteng Huang, Yaxi Zhao, Xu Wang, Siheng Li, Chengju Liu, Jianfei Yang, Deli Zhao, and Mingxiu Chen.</p>
-  <p class="contribution-note">* Core contributors, as listed in the MolinX Team report.</p>
-</details>
-<div class="paper-meta"><span class="authorship-badge">Core contributor</span><span class="venue">arXiv 2026</span><span class="type-label">Technical report</span></div>
+<p class="authors">MolinX Team</p>
+<div class="paper-meta"><span class="authorship-badge">Co-first author</span><span class="venue">arXiv 2026</span><span class="type-label">Technical report</span></div>
 <p class="paper-note">Open-weight 4B and 27B robot-use agents learn closed-loop manipulation through reinforcement learning in simulation.</p>
 <div class="paper-footer">
   <div class="paper-links"><a href="https://arxiv.org/abs/2612.02557">Paper<span aria-hidden="true"> ↗</span></a>
