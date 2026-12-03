@@ -352,6 +352,7 @@ html[data-theme="dark"] .icon-moon, html[data-theme="light"] .icon-sun { display
 /* Photographs fill their frame; diagrams sit on tinted paper. */
 .tile-media.is-photo { padding: 0; background: var(--surface-2); }
 .tile-media.is-photo img { object-fit: cover; mix-blend-mode: normal; }
+.tile-media video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
 .tile-body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 22px 24px 24px; min-width: 0; }
 .tile-badges { display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--text-3); font: 500 .74rem/1.5 var(--font-mono); }
 .badge-lead { color: var(--accent); }
