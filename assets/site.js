@@ -211,6 +211,64 @@
   addEventListener('resize', requestScroll, { passive: true });
   onScroll();
 
+  /* ----------------------------------------------- Featured research loops */
+  const highlightVideos = $$('#research .tile-media.is-video video');
+  if (highlightVideos.length && 'IntersectionObserver' in window) {
+    const players = new Map(highlightVideos.map(video => {
+      const control = document.createElement('button');
+      const project = video.getAttribute('aria-label').split(':')[0];
+      control.type = 'button';
+      control.className = 'highlight-playback';
+      video.after(control);
+      video.controls = false;
+      video.muted = true;
+      let visible = false;
+      let viewerChoice = null;
+
+      function updateControl() {
+        const label = `${video.paused ? 'Play' : 'Pause'} ${project} video`;
+        control.dataset.playing = String(!video.paused);
+        control.setAttribute('aria-label', label);
+        control.title = label;
+      }
+
+      function play() {
+        video.play().catch(updateControl);
+      }
+
+      function sync() {
+        const shouldPlay = visible && !document.hidden && (viewerChoice ?? !reduce.matches);
+        if (shouldPlay && video.paused) play();
+        if (!shouldPlay && !video.paused) video.pause();
+        updateControl();
+      }
+
+      control.addEventListener('click', () => {
+        viewerChoice = video.paused;
+        if (viewerChoice) play();
+        else video.pause();
+        updateControl();
+      });
+      video.addEventListener('play', updateControl);
+      video.addEventListener('pause', updateControl);
+      video.addEventListener('error', updateControl);
+      updateControl();
+      return [video, {
+        setVisible(value) { visible = value; sync(); },
+        sync,
+      }];
+    }));
+    const observeVideos = new IntersectionObserver(entries => {
+      entries.forEach(entry => players.get(entry.target).setVisible(entry.isIntersecting && entry.intersectionRatio >= .32));
+    }, { threshold: .32 });
+    highlightVideos.forEach(video => observeVideos.observe(video));
+    const syncVideos = () => players.forEach(player => player.sync());
+    document.addEventListener('visibilitychange', syncVideos);
+    reduce.addEventListener('change', syncVideos);
+  } else if (!reduce.matches) {
+    highlightVideos.forEach(video => { video.autoplay = true; });
+  }
+
   /* ------------------------------------------------- Pointer: tile highlight */
   let glowFrame = null, pointerX = 0, pointerY = 0, spotTarget = null;
   const watchers = []; // robots whose eyes follow the pointer
