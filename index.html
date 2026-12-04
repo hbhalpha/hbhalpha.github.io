@@ -345,13 +345,13 @@
     </div>
     <div class="pub-controls" hidden="" id="pub-controls">
       <div aria-label="Show selected or all publications" class="segmented" id="view-filters" role="group">
-        <button aria-controls="publication-list" aria-pressed="true" class="seg-button topic-filter" data-filter="selected" type="button">Selected<span class="filter-count">10</span></button>
+        <button aria-controls="publication-list" aria-pressed="true" class="seg-button topic-filter" data-filter="selected" type="button">Selected<span class="filter-count">9</span></button>
         <button aria-controls="publication-list" aria-pressed="false" class="seg-button topic-filter" data-filter="all" type="button">All<span class="filter-count">20</span></button>
       </div>
       <div aria-label="Filter publications by authorship; combines with research area and search" class="segmented" id="authorship-filters" role="group">
-        <button aria-controls="publication-list" aria-pressed="true" class="seg-button role-filter" data-role-filter="all" type="button">Any role<span class="filter-count">10</span></button>
+        <button aria-controls="publication-list" aria-pressed="true" class="seg-button role-filter" data-role-filter="all" type="button">Any role<span class="filter-count">9</span></button>
         <button aria-controls="publication-list" aria-pressed="false" class="seg-button role-filter" data-role-filter="lead" type="button">First / Co-first<span class="filter-count">9</span></button>
-        <button aria-controls="publication-list" aria-pressed="false" class="seg-button role-filter" data-role-filter="co-author" type="button">Co-author<span class="filter-count">1</span></button>
+        <button aria-controls="publication-list" aria-pressed="false" class="seg-button role-filter" data-role-filter="co-author" type="button">Co-author<span class="filter-count">0</span></button>
       </div>
       <label class="search-field" for="pub-search">
         <span class="sr-only">Search titles, authors, venues, or research topics</span>
@@ -362,11 +362,11 @@
       <div aria-label="Filter publications by research area" class="topic-chips" id="topic-filters" role="group">
         <button aria-controls="publication-list" aria-pressed="false" class="topic-chip topic-filter topic-retrieval" data-filter="understanding" type="button"><span class="filter-name">Multimodal Understanding &amp; Retrieval</span><span class="filter-count">7</span></button>
         <button aria-controls="publication-list" aria-pressed="false" class="topic-chip topic-filter topic-world-model" data-filter="generation" type="button"><span class="filter-name">Multimodal Generation &amp; World Models</span><span class="filter-count">2</span></button>
-        <button aria-controls="publication-list" aria-pressed="false" class="topic-chip topic-filter topic-agent" data-filter="agents" type="button"><span class="filter-name">Multimodal Agents &amp; Reasoning</span><span class="filter-count">4</span></button>
+        <button aria-controls="publication-list" aria-pressed="false" class="topic-chip topic-filter topic-agent" data-filter="agents" type="button"><span class="filter-name">Multimodal Agents &amp; Reasoning</span><span class="filter-count">5</span></button>
         <button aria-controls="publication-list" aria-pressed="false" class="topic-chip topic-filter topic-embodied" data-filter="robot" type="button"><span class="filter-name">Robot Learning &amp; Vision-Language-Action Models</span><span class="filter-count">7</span></button>
       </div>
     </div>
-    <div class="results-row" hidden="" id="results-row"><p aria-live="polite" id="result-count" role="status">10 selected publications</p><button class="text-button" hidden="" id="reset-filters" type="button">Clear filters</button></div>
+    <div class="results-row" hidden="" id="results-row"><p aria-live="polite" id="result-count" role="status">9 selected publications</p><button class="text-button" hidden="" id="reset-filters" type="button">Clear filters</button></div>
     <div class="publication-stage"><div class="paper-list" id="publication-list"><span aria-hidden="true" class="anchor-alias" id="first-author-publications"></span><span aria-hidden="true" class="anchor-alias" id="publications2"></span><!-- Research-area labels live in data-topics (space-separated). A paper can belong to multiple areas. -->
 <article data-pinned="true" aria-labelledby="title-rynnunify" class="paper-card has-paper-image lead-author" data-author-role="core" data-kind="preprint" data-search-alias="RynnUnify unified embodied brain world action model WAM" data-topics="generation" data-venue="arXiv 2026" id="paper-rynnunify" data-selected="true">
 <a aria-label="Open full-size research figure" class="paper-thumb" href="./assets/papers/rynnunify.png" rel="noopener" target="_blank"><img alt="RynnUnify teaser: embodied understanding, visual planning, agentic reasoning, and robot action" class="original-asset" decoding="async" src="./assets/papers/thumbs/rynnunify-480.webp" width="2040" height="908" loading="eager" fetchpriority="low" srcset="./assets/papers/thumbs/rynnunify-480.webp 480w, ./assets/papers/thumbs/rynnunify-960.webp 960w" sizes="(max-width:620px) calc(100vw - 68px), (max-width:900px) 200px, 280px"/></a>
@@ -433,7 +433,7 @@
 </div><div aria-label="Research areas" class="paper-topics"><span class="topic-label topic-embodied">Robot Learning &amp; Vision-Language-Action Models</span></div></div>
 </div>
 </article>
-<article aria-labelledby="title-neso" class="paper-card has-paper-image lead-author" data-author-role="co-first" data-kind="preprint" data-search-alias="Neso Neso-4B Neso-27B MolinX Bohan Hou robot use reinforcement learning OpenArm" data-topics="robot" data-venue="arXiv 2026" id="paper-neso" data-selected="true">
+<article aria-labelledby="title-neso" class="paper-card has-paper-image lead-author" data-author-role="co-first" data-kind="preprint" data-search-alias="Neso Neso-4B Neso-27B MolinX Bohan Hou robot use reinforcement learning OpenArm" data-topics="agents robot" data-venue="arXiv 2026" id="paper-neso" data-selected="true">
 <a aria-label="Open full-size Neso teaser" class="paper-thumb" href="./assets/papers/neso-teaser.webp" rel="noopener" target="_blank"><img alt="Neso teaser: reinforcement learning in simulation and transfer to real-robot tasks" class="original-asset" decoding="async" src="./assets/papers/thumbs/neso-teaser-480.webp" width="1850" height="996" loading="eager" fetchpriority="low" srcset="./assets/papers/thumbs/neso-teaser-480.webp 480w, ./assets/papers/thumbs/neso-teaser-960.webp 960w" sizes="(max-width:620px) calc(100vw - 68px), (max-width:900px) 200px, 280px"/></a>
 <div class="paper-body">
 <h3 class="paper-title" id="title-neso"><a href="https://arxiv.org/abs/2612.02557">Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning</a></h3>
@@ -445,11 +445,11 @@
   <a href="https://molinx.com/research/neso/">Project<span aria-hidden="true"> ↗</span></a>
   <a href="https://github.com/molinx-ai/Neso">Code<span aria-hidden="true"> ↗</span></a>
   <a href="#highlight-neso">Video</a></div>
-  <div aria-label="Research areas" class="paper-topics"><span class="topic-label topic-embodied">Robot Learning &amp; Vision-Language-Action Models</span></div>
+  <div aria-label="Research areas" class="paper-topics"><span class="topic-label topic-agent">Multimodal Agents &amp; Reasoning</span><span class="topic-label topic-embodied">Robot Learning &amp; Vision-Language-Action Models</span></div>
 </div>
 </div>
 </article>
-<article aria-labelledby="title-contact-harness" class="paper-card has-paper-image" data-author-role="co-author" data-kind="preprint" data-search-alias="Contact Harness ContactHarness tactile force VLM" data-topics="agents" data-venue="arXiv 2026" id="paper-contact-harness" data-selected="true">
+<article aria-labelledby="title-contact-harness" class="paper-card has-paper-image" data-author-role="co-author" data-kind="preprint" data-search-alias="Contact Harness ContactHarness tactile force VLM" data-topics="agents" data-venue="arXiv 2026" id="paper-contact-harness">
 <a aria-label="Open full-size Contact Harness overview" class="paper-thumb" href="./assets/papers/contact-harness.svg" rel="noopener" target="_blank"><img alt="Contact Harness overview: multimodal contact sensing and compliant robot control" class="original-asset" decoding="async" src="./assets/papers/contact-harness.svg" width="1897" height="1108" loading="eager" fetchpriority="low"/></a>
 <div class="paper-body">
 <h3 class="paper-title" id="title-contact-harness"><a href="https://arxiv.org/abs/2611.29377">Contact Harness: Enabling VLM Agents to Perform Contact-Rich Manipulation</a></h3>
