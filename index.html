@@ -194,6 +194,7 @@
   <div class="container news">
     <h2 class="news-label" id="news-heading">Latest</h2>
     <ul class="news-list">
+      <li class="news-item is-new reveal"><span class="news-when">Dec 2026</span><p>New preprint: <a href="#paper-res-jepa">Res-JEPA</a>, a residual latent world model for visual goal-conditioned planning.</p></li>
       <li class="news-item is-new reveal"><span class="news-when">ICLR 2027</span><p><a href="#paper-rynnvalue">RynnValue</a> and <a href="#paper-videorover">Thinking Beyond Videos</a> were accepted to <strong>ICLR 2027</strong> (2/2 submissions).</p></li>
       <li class="news-item is-new reveal"><span class="news-when">Dec 2026</span><p>Released <a href="#paper-neso">Neso</a>, an open-weight family of robot-use models trained with reinforcement learning.</p></li>
       <li class="news-item reveal"><span class="news-when">Oct 2026</span><p>New preprints: <a href="#paper-rynnvla-latent">RynnVLA-Latent</a>, <a href="#paper-rynnunify">RynnUnify</a>, and <a href="#paper-astra">GPT-GEAR / Astra</a>.</p></li>
@@ -338,20 +339,20 @@
       <p class="section-sub">* Equal or core contribution, as specified by each paper. ‡ Project leader. † Corresponding author.</p>
     </header>
       <dl aria-label="Publications at a glance" class="stats reveal">
-        <div class="stat"><dt>Publications</dt><dd data-impact="total">20</dd></div>
-        <div class="stat"><dt>First / co-first author</dt><dd data-impact="lead">14</dd></div>
+        <div class="stat"><dt>Publications</dt><dd data-impact="total">21</dd></div>
+        <div class="stat"><dt>First / co-first author</dt><dd data-impact="lead">15</dd></div>
         <div class="stat"><dt>NeurIPS papers</dt><dd data-impact="neurips">4</dd></div>
         <div class="stat"><dt data-impact-label="journal">Journal articles · IJRR, TOIS</dt><dd data-impact="journal">2</dd></div>
       </dl>
     </div>
     <div class="pub-controls" hidden="" id="pub-controls">
       <div aria-label="Show selected or all publications" class="segmented" id="view-filters" role="group">
-        <button aria-controls="publication-list" aria-pressed="true" class="seg-button topic-filter" data-filter="selected" type="button">Selected<span class="filter-count">9</span></button>
-        <button aria-controls="publication-list" aria-pressed="false" class="seg-button topic-filter" data-filter="all" type="button">All<span class="filter-count">20</span></button>
+        <button aria-controls="publication-list" aria-pressed="true" class="seg-button topic-filter" data-filter="selected" type="button">Selected<span class="filter-count">10</span></button>
+        <button aria-controls="publication-list" aria-pressed="false" class="seg-button topic-filter" data-filter="all" type="button">All<span class="filter-count">21</span></button>
       </div>
       <div aria-label="Filter publications by authorship; combines with research area and search" class="segmented" id="authorship-filters" role="group">
-        <button aria-controls="publication-list" aria-pressed="true" class="seg-button role-filter" data-role-filter="all" type="button">Any role<span class="filter-count">9</span></button>
-        <button aria-controls="publication-list" aria-pressed="false" class="seg-button role-filter" data-role-filter="lead" type="button">First / Co-first<span class="filter-count">9</span></button>
+        <button aria-controls="publication-list" aria-pressed="true" class="seg-button role-filter" data-role-filter="all" type="button">Any role<span class="filter-count">10</span></button>
+        <button aria-controls="publication-list" aria-pressed="false" class="seg-button role-filter" data-role-filter="lead" type="button">First / Co-first<span class="filter-count">10</span></button>
         <button aria-controls="publication-list" aria-pressed="false" class="seg-button role-filter" data-role-filter="co-author" type="button">Co-author<span class="filter-count">0</span></button>
       </div>
       <label class="search-field" for="pub-search">
@@ -362,12 +363,12 @@
       </label>
       <div aria-label="Filter publications by research area" class="topic-chips" id="topic-filters" role="group">
         <button aria-controls="publication-list" aria-pressed="false" class="topic-chip topic-filter topic-retrieval" data-filter="understanding" type="button"><span class="filter-name">Multimodal Understanding &amp; Retrieval</span><span class="filter-count">7</span></button>
-        <button aria-controls="publication-list" aria-pressed="false" class="topic-chip topic-filter topic-world-model" data-filter="generation" type="button"><span class="filter-name">Multimodal Generation &amp; World Models</span><span class="filter-count">2</span></button>
+        <button aria-controls="publication-list" aria-pressed="false" class="topic-chip topic-filter topic-world-model" data-filter="generation" type="button"><span class="filter-name">Multimodal Generation &amp; World Models</span><span class="filter-count">3</span></button>
         <button aria-controls="publication-list" aria-pressed="false" class="topic-chip topic-filter topic-agent" data-filter="agents" type="button"><span class="filter-name">Multimodal Agents &amp; Reasoning</span><span class="filter-count">5</span></button>
         <button aria-controls="publication-list" aria-pressed="false" class="topic-chip topic-filter topic-embodied" data-filter="robot" type="button"><span class="filter-name">Robot Learning &amp; Vision-Language-Action Models</span><span class="filter-count">7</span></button>
       </div>
     </div>
-    <div class="results-row" hidden="" id="results-row"><p aria-live="polite" id="result-count" role="status">9 selected publications</p><button class="text-button" hidden="" id="reset-filters" type="button">Clear filters</button></div>
+    <div class="results-row" hidden="" id="results-row"><p aria-live="polite" id="result-count" role="status">10 selected publications</p><button class="text-button" hidden="" id="reset-filters" type="button">Clear filters</button></div>
     <div class="publication-stage"><div class="paper-list" id="publication-list"><span aria-hidden="true" class="anchor-alias" id="first-author-publications"></span><span aria-hidden="true" class="anchor-alias" id="publications2"></span><!-- Research-area labels live in data-topics (space-separated). A paper can belong to multiple areas. -->
 <article data-pinned="true" aria-labelledby="title-rynnunify" class="paper-card has-paper-image lead-author" data-author-role="core" data-kind="preprint" data-search-alias="RynnUnify unified embodied brain world action model WAM" data-topics="generation" data-venue="arXiv 2026" id="paper-rynnunify" data-selected="true">
 <a aria-label="Open full-size research figure" class="paper-thumb" href="./assets/papers/rynnunify.png" rel="noopener" target="_blank"><img alt="RynnUnify teaser: embodied understanding, visual planning, agentic reasoning, and robot action" class="original-asset" decoding="async" src="./assets/papers/thumbs/rynnunify-480.webp" width="2040" height="908" loading="eager" fetchpriority="low" srcset="./assets/papers/thumbs/rynnunify-480.webp 480w, ./assets/papers/thumbs/rynnunify-960.webp 960w" sizes="(max-width:620px) calc(100vw - 68px), (max-width:900px) 200px, 280px"/></a>
@@ -432,6 +433,19 @@
 <a href="https://alibaba-damo-academy.github.io/RynnVLA-Latent.github.io/">Project<span aria-hidden="true"> ↗</span></a>
 <a href="https://github.com/alibaba-damo-academy/RynnVLA-Latent">Code<span aria-hidden="true"> ↗</span></a>
 </div><div aria-label="Research areas" class="paper-topics"><span class="topic-label topic-embodied">Robot Learning &amp; Vision-Language-Action Models</span></div></div>
+</div>
+</article>
+<article aria-labelledby="title-res-jepa" class="paper-card has-paper-image lead-author" data-author-role="co-first" data-kind="preprint" data-search-alias="Res-JEPA ResJEPA residual latent dynamics action grounding physical grounding world model" data-topics="generation" data-venue="arXiv 2026" id="paper-res-jepa" data-selected="true">
+<a aria-label="Open full-size Res-JEPA architecture" class="paper-thumb" href="./assets/papers/res-jepa.webp" rel="noopener" target="_blank"><img alt="Res-JEPA architecture: visual encoding, residual latent dynamics, action grounding, physical state and transition grounding" class="original-asset" decoding="async" src="./assets/papers/thumbs/res-jepa-480.webp" width="2310" height="1238" loading="eager" fetchpriority="low" srcset="./assets/papers/thumbs/res-jepa-480.webp 480w, ./assets/papers/thumbs/res-jepa-960.webp 960w" sizes="(max-width:620px) calc(100vw - 68px), (max-width:900px) 200px, 280px"/></a>
+<div class="paper-body">
+<h3 class="paper-title" id="title-res-jepa"><a href="https://arxiv.org/abs/2612.30832">Res-JEPA: Residual Prediction for Latent World Modeling</a></h3>
+<p class="authors">Dongao Cai*, <strong>Bohan Hou*&#8225;</strong>, Jiahua Dong, Jiuning Gu, Xianjing Han, Na Zheng, Jianfei Yang&#8224;, and Xuemeng Song&#8224;.</p>
+<div class="paper-meta"><span class="authorship-badge">Co-first author</span><span class="leadership-badge">Project leader</span><span class="venue">arXiv 2026</span><span class="type-label">New preprint</span></div>
+<p class="paper-note">A latent world model for visual goal-conditioned planning, with action-conditioned residual prediction, action recovery from observed and predicted residuals, and vision-based grounding of physical states and transitions.</p>
+<div class="paper-footer">
+  <div class="paper-links"><a href="https://arxiv.org/abs/2612.30832">Paper<span aria-hidden="true"> &#8599;</span></a></div>
+  <div aria-label="Research areas" class="paper-topics"><span class="topic-label topic-world-model">Multimodal Generation &amp; World Models</span></div>
+</div>
 </div>
 </article>
 <article aria-labelledby="title-neso" class="paper-card has-paper-image lead-author" data-author-role="co-first" data-kind="preprint" data-search-alias="Neso Neso-4B Neso-27B MolinX Bohan Hou robot use reinforcement learning OpenArm" data-topics="agents robot" data-venue="arXiv 2026" id="paper-neso" data-selected="true">
@@ -651,7 +665,7 @@
 <footer class="footer">
   <div aria-hidden="true" class="bot-track" data-bot="walker"></div>
   <div class="container footer-inner">
-    <p>© 2026 Bohan Hou · Last updated December 17, 2026</p>
+    <p>© 2026 Bohan Hou · Last updated December 21, 2026</p>
     <p class="footer-hint">Press <kbd>Ctrl K</kbd> to jump anywhere · <a href="#top">Back to top ↑</a></p>
   </div>
 </footer>
